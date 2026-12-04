@@ -1,6 +1,6 @@
 # Holdtjek
 
-Faglærerens tjekliste til GF2 Tømrer: elever × punkter med godkendt/i gang/mangler eller karakter, VFU-trappe, sortering, import af fravær fra Studica og eksport til Excel.
+Lærerens tjekliste til holdet: elever × punkter med godkendt/i gang/mangler eller karakter, VFU-trappe, sortering, import fra Excel (fx fravær fra Studica) og eksport til Excel.
 
 Åbn: https://seedorffs.github.io/holdtjek/
 
