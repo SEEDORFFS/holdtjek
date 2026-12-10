@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lærepladstjek</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Lærepladstjek">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1D2227">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: én liste over elever på tværs af hold, med en trappe-oversigt pr. hold øverst og et elevkort i en skuffe. */
+:root{
+  --bg:#EDF0F2; --surface:#FFFFFF; --surface2:#F6F8F9; --ink:#1D2227; --muted:#5E6A75; --line:#D3D9DE; --line2:#E4E8EB;
+  --accent:#F2B705; --focus:#2F6FDB; --ok:#2C9A58; --warn:#E3861B; --bad:#D0453B;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --shadow:0 10px 30px rgba(20,30,40,.16),0 2px 6px rgba(20,30,40,.08);
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181B; --surface:#1D2328; --surface2:#232A30; --ink:#E6EAED; --muted:#9AA6B0; --line:#333C44; --line2:#2A3137;
+  --focus:#6FA3FF; --ok:#3DB872; --warn:#F09A3A; --bad:#E5625A; --shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#14181B; --surface:#1D2328; --surface2:#232A30; --ink:#E6EAED; --muted:#9AA6B0; --line:#333C44; --line2:#2A3137;
+  --focus:#6FA3FF; --ok:#3DB872; --warn:#F09A3A; --bad:#E5625A; --shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3); color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1600px;margin:0 auto}
+
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:16px 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:34px;height:34px;border-radius:8px;flex:none}
+.brand h1{font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.01em;margin:0;line-height:1;text-transform:uppercase}
+.brand .sub{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.save{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.save.ok i{background:var(--ok)} .save.busy i{background:var(--warn)} .save.err i{background:var(--bad)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.danger{color:var(--bad)}
+.btn.small{padding:4px 8px;font-size:12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:color-mix(in srgb,var(--accent) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+
+/* oversigt pr. hold */
+.overview{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:grid;gap:8px}
+.ovhead{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.kpi .n{font-family:var(--f-mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ovrow{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:12px;align-items:center;border:none;background:transparent;padding:4px 6px;border-radius:8px;text-align:left;width:100%}
+.ovrow:hover{background:var(--surface2)}
+.ovrow.on{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.ovrow .hn{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.ovrow .hn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovrow .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line2)}
+.stack span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.hdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px 12px 0 0;border-bottom:none}
+.tgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tlabel{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow-x:auto;max-width:100%}
+.seg button{white-space:nowrap;flex:none;border:none;background:transparent;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--muted);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.search,.tsel{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.search{width:150px}
+.filterinfo{font-size:12px;color:var(--muted)}
+
+.gridwrap{overflow:auto;max-height:max(420px,calc(100dvh - 230px));background:var(--surface);border:1px solid var(--line);border-radius:0 0 12px 12px}
+table.grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.grid th,.grid td{border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);padding:0;background:var(--surface);text-align:left;white-space:nowrap}
+.grid thead th{position:sticky;top:0;z-index:3;background:var(--surface2);font-weight:600;font-size:12.5px;padding:10px 10px;vertical-align:bottom}
+.grid .sticky{position:sticky;left:0;z-index:2;border-right:1px solid var(--line)}
+.grid thead .sticky{z-index:5}
+.grid tbody tr:hover td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.grid tbody td{height:40px}
+.grid tbody td{scroll-margin-top:60px;scroll-margin-left:230px}
+.cellbtn{display:flex;align-items:center;gap:6px;width:100%;height:100%;min-height:40px;border:none;background:transparent;padding:0 10px;text-align:left}
+.cellbtn:hover{box-shadow:inset 0 0 0 2px var(--line)}
+.muted{color:var(--muted)}
+.placeholder{color:var(--line)}
+.namebtn .nm{font-weight:600;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.hpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line2);max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.spill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--line2)}
+.chip.ja{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line2))}
+.chip.nej{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line2))}
+.chip.igang{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line2))}
+.vfu{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.vfu.aftalt{background:color-mix(in srgb,var(--warn) 22%,var(--surface));color:var(--ink)}
+.vfu.done{background:var(--ok);color:#fff}
+.age25{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--accent) 35%,var(--surface));color:var(--ink)}
+.flag{font-size:16px;line-height:1;color:var(--line)}
+.flag.on{color:var(--bad)}
+.note{max-width:260px;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-family:var(--f-display);font-size:24px;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
+@keyframes moved{from{background:color-mix(in srgb,var(--accent) 45%,var(--surface))}to{background:var(--surface)}}
+.grid tbody tr.moved td{animation:moved 1.4s ease-out}
+
+/* popover, modal, skuffe */
+.pop{position:fixed;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;width:max-content;max-width:min(340px,calc(100vw - 24px))}
+.pop h4{margin:0 0 8px;font-size:13px;font-weight:700}
+.pop h4 small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.pop .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.pop .row:last-child{margin-bottom:0}
+.pop input[type=text],.pop input[type=number],.pop select{padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);min-width:0;flex:1}
+.pop .menu{display:flex;flex-direction:column;gap:2px;min-width:220px}
+.pop .menu button{text-align:left;border:none;background:transparent;padding:7px 9px;border-radius:7px;font-size:13px}
+.pop .menu button:hover{background:var(--surface2)}
+.pop .menu hr{border:none;border-top:1px solid var(--line2);margin:4px 0}
+.pop label.opt{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 2px}
+.ladder{display:flex;flex-direction:column;gap:3px}
+.ladder button{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--surface2);border-radius:8px;padding:7px 10px;text-align:left;font-size:13px}
+.ladder button .st{font-family:var(--f-mono);font-size:11px;color:var(--muted);width:14px}
+.ladder button.on{border-color:var(--ink);background:var(--surface);font-weight:700}
+.scrim{position:fixed;inset:0;background:rgba(10,15,20,.45);z-index:40}
+.modal{position:fixed;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.modal h2,.drawer h2{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:24px;margin:0 0 4px}
+.modal p.lead{color:var(--muted);margin:0 0 14px;font-size:13px}
+.modal textarea,.drawer textarea{width:100%;min-height:160px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);resize:vertical;line-height:1.5}
+.modal input[type=text],.modal select,.drawer input[type=text],.drawer input[type=number],.drawer select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.field{margin-bottom:12px}
+.field>span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;align-items:center}
+.foot .info{margin-right:auto;font-size:12px;color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin-bottom:12px}
+.drop.over{border-color:var(--ink);color:var(--ink)}
+.note2{font-size:12px;color:var(--muted);margin-top:6px}
+.impsum{background:var(--surface2);border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font-size:13px}
+.drawer{position:fixed;z-index:45;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--surface);box-shadow:var(--shadow);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 18px}
+.drawer .dhead{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.drawer input.dn{font-family:var(--f-display);font-weight:800;font-size:26px;text-transform:uppercase;border:none;background:transparent;width:100%;padding:2px 0;border-bottom:1px dashed var(--line)}
+.drawer section{margin-top:16px}
+.drawer section>h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.segsm{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.segsm button{border:none;background:transparent;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--muted);border-right:1px solid var(--line)}
+.segsm button:last-child{border-right:none}
+.segsm button.on{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:9px;font-size:13px;z-index:60;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
+.toast button{margin-left:10px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font-size:12px}
+.foot-note{color:var(--muted);font-size:12px;padding-block:12px 30px}
+@media (max-width:640px){
+  .brand h1{font-size:24px}.brand .sub{display:none}
+  .ovrow{grid-template-columns:1fr;gap:4px}
+  .two,.three{grid-template-columns:1fr}
+  .search{width:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="data:image/png;base64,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" alt="" width="34" height="34"><h1>Lærepladstjek</h1><span class="sub">Overblik over elevernes lærepladssøgning</span></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="themeBtn">☾ Mørk</button>
+    <span class="save" id="saveState"><i></i><span>Gemt i denne browser</span></span>
+    <button class="btn" id="undoBtn" disabled title="Fortryd (Ctrl+Z)">↶ Fortryd</button>
+    <button class="btn" id="holdBtn">Hold ▾</button>
+    <button class="btn" id="addBtn">+ Elever</button>
+    <button class="btn" id="exportBtn">Eksport ▾</button>
+  </header>
+  <div id="bannerSlot"></div>
+  <div class="overview" id="overview"></div>
+  <div class="toolbar">
+    <div class="tgroup"><span class="tlabel">Hold</span><select class="tsel" id="holdFilter" aria-label="Vis hold"></select></div>
+    <div class="tgroup"><span class="tlabel">Vis</span>
+      <div class="seg" id="viewSeg"><button data-view="all">Alle</button><button data-view="noaft">Uden aftale</button><button data-view="follow">Følg op</button></div></div>
+    <div class="tgroup"><span class="tlabel">Sortér</span>
+      <div class="seg" id="sortSeg"><button data-sort="hold">Hold</button><button data-sort="name">Navn</button><button data-sort="status">Status</button><button data-sort="follow">Følg op</button></div>
+      <button class="btn small ghost" id="dirBtn">⇅</button></div>
+    <div class="tgroup" style="margin-left:auto"><span class="filterinfo" id="filterInfo"></span>
+      <button class="btn small ghost" id="colsBtn">⚙ Kolonner</button>
+      <input class="search" id="search" type="search" placeholder="Find elev…" aria-label="Find elev"></div>
+  </div>
+  <div class="gridwrap" id="gridwrap"></div>
+  <div class="foot-note">Klik på en celle for at rette den. Klik på en elev for elevkortet. Kørekort og VFU skifter ved klik. Ingen data forlader computeren – de gemmes i browseren eller i en datafil, du selv vælger.</div>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<input type="file" id="impFile" accept=".xlsx,.xls,.csv,.txt" hidden>
+
+<script>
+(function(){
+"use strict";
+const LS_KEY="laerepladstjek.v1";
+const STEPS=[
+  {n:"Ingen kontakt",s:"Ingen kontakt",c:"#D0453B"},
+  {n:"Søger",s:"Søger",c:"#E06A2C"},
+  {n:"Har kontakt",s:"Har kontakt",c:"#D9A91C"},
+  {n:"Mundtlig aftale",s:"Mundtlig aftale",c:"#8FAE2A"},
+  {n:"Aftale oprettet",s:"Aftale oprettet",c:"#4BA75C"},
+  {n:"Aftale registreret",s:"Registreret",c:"#2C8A50"}
+];
+const HCOL=["#3B82C4","#8E5BC7","#C7568E","#2E9AA3","#B57A2C","#5B6BC7","#4F8A3C","#C25A3A"];
+const KORE=["","Ja","Nej","I gang"];
+const VFUS=["","aftalt","done"];
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const collator=new Intl.Collator("da",{sensitivity:"base",numeric:true});
+const pad2=n=>String(n).padStart(2,"0");
+
+/* ---------- data ---------- */
+function blank(){ return {v:1,holds:[],students:[],settings:{showBy:true,showTlf:true,showAge:true,vfu1:"VFU 1",vfu2:"VFU 2"}}; }
+function newStudent(holdId,name){ return {id:uid(),holdId,name,by:"",tlf:"",alder:"",kore:"",vfu1:"",vfu1Firm:"",vfu2:"",vfu2Firm:"",status:0,firma:"",follow:false,note:"",upd:Date.now()}; }
+function demo(){
+  const st=blank(); st.demo=true; st.settings.vfu1="VFU uge 39"; st.settings.vfu2="VFU uge 44";
+  const H=[["Hold 1 · 15/1"],["Hold 2 · 12/2"],["Hold 3 · 9/4"]].map(([n],i)=>({id:uid(),name:n,color:HCOL[i]}));
+  st.holds=H;
+  const names=[["Anton Holm","Bjørn Lauridsen","Cecilie Brandt","Dennis Kjær","Emil Strand","Freja Nørgaard","Gustav Elm","Hassan Amiri"],
+    ["Ida Kofoed","Jonas Bech","Kasper Vang","Lukas Friis","Mikkel Bach","Mikkel Juhl","Noah Sander","Oscar Lund"],
+    ["Peter Dahl","Rasmus Krogh","Sara Winther","Tobias Ravn","Viktor Hald","William Bro","Yasin Demir","Zakaria Ali"]];
+  const towns=["København S","København N","Valby","Brønshøj","Kastrup","Hvidovre","Vanløse","Amager","Herlev","Søborg"];
+  const firms=["Tømrerfirmaet Holm","K. Nielsen Byg","Amager Tømrer & Snedker","Byggegruppen Øst","Valby Tag & Facade","Nordhavn Byg ApS","Brønshøj Tømrer","Kystens Byg"];
+  const notes=["Har brug for hjælp til ansøgning","Ring til virksomheden i uge 2","Ønsker samme firma som i VFU","Mangler kørekort – søger i nærheden","Kontakt via praktikpladsen.dk","",""];
+  let seed=5; const r=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  H.forEach((h,hi)=>names[hi].forEach((n,i)=>{
+    const s=newStudent(h.id,n); const adv=hi===0?0.75:hi===1?0.5:0.25;
+    s.by=towns[Math.floor(r()*towns.length)]; s.alder=String(16+Math.floor(r()*14));
+    s.kore=KORE[1+Math.floor(r()*3)];
+    s.status=Math.max(0,Math.min(5,Math.round(adv*5+ (r()*3-1.5))));
+    s.vfu1= adv>0.3? (r()<0.85?"done":"aftalt") : (r()<0.5?"aftalt":"");
+    s.vfu2= adv>0.6? (r()<0.7?"done":"aftalt") : (adv>0.3 && r()<0.5?"aftalt":"");
+    if(s.vfu1) s.vfu1Firm=firms[Math.floor(r()*firms.length)];
+    if(s.vfu2) s.vfu2Firm=r()<0.5?s.vfu1Firm:firms[Math.floor(r()*firms.length)];
+    if(s.status>=2) s.firma = s.vfu1Firm && r()<0.6 ? s.vfu1Firm : firms[Math.floor(r()*firms.length)];
+    s.follow = s.status<=1 && r()<0.6;
+    s.note=notes[(hi*3+i*5)%notes.length];
+    s.upd=Date.now()-Math.floor(r()*30)*864e5;
+    st.students.push(s);
+  }));
+  return st;
+}
+function migrate(s){
+  if(!s||!Array.isArray(s.students)||!Array.isArray(s.holds)) return null;
+  s.settings=Object.assign(blank().settings,s.settings||{});
+  s.holds.forEach((h,i)=>{ if(!h.color) h.color=HCOL[i%HCOL.length]; });
+  s.students.forEach(x=>{ const b=newStudent(x.holdId,x.name); for(const k in b) if(x[k]===undefined) x[k]=b[k]; });
+  return s;
+}
+function loadLocal(){ try{ const r=localStorage.getItem(LS_KEY); if(r) return migrate(JSON.parse(r)); }catch(e){} return null; }
+function saveLocal(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){} }
+let state=loadLocal()||demo();
+const ui={hold:"all",view:"all",sort:"hold",dir:1,q:"",drawer:null};
+let undoStack=[];
+const holdById=id=>state.holds.find(h=>h.id===id);
+const stuById=id=>state.students.find(s=>s.id===id);
+
+/* ---------- datafil (Chrome/Edge) ---------- */
+const FS={ok:typeof window.showSaveFilePicker==="function",handle:null,lastMod:0,timer:null,busy:false,pending:false,needPerm:false};
+const FILE_TYPES=[{description:"Lærepladstjek-data",accept:{"application/json":[".json"]}}];
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("laerepladstjek",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>r(q.result); q.onerror=()=>r(null); }); }catch(e){ return null; } }
+async function idbSet(k,v){ try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); if(v==null) t.objectStore("kv").delete(k); else t.objectStore("kv").put(v,k); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
+function setSave(kind){
+  const el=$("#saveState"); const fname=FS.handle?FS.handle.name:"filen";
+  el.className="save "+({file:"ok",saving:"busy",fileerr:"err"}[kind]||"");
+  el.querySelector("span").textContent={local:"Gemt i denne browser",saving:"Gemmer…",file:"Gemt i "+fname,fileerr:"Kunne ikke gemme i "+fname}[kind];
+  el.title = kind==="file" ? "Alt gemmes automatisk i "+fname : "Data ligger kun i denne browser. "+(FS.ok?"Vælg en datafil under Eksport, så gemmes alt i en fil, fx i OneDrive.":"Tag en backup under Eksport.");
+}
+async function fsRead(h){
+  const f=await h.getFile(); const d=JSON.parse(await f.text()); const s=migrate(d.state||d);
+  if(!s) throw new Error("bad");
+  state=s; FS.lastMod=f.lastModified; undoStack=[]; $("#undoBtn").disabled=true; saveLocal(); closeDrawer(); closePop(); render(); setSave("file");
+}
+async function fsWrite(){
+  if(!FS.handle) return; if(FS.busy){ fsSchedule(); return; }
+  FS.busy=true; FS.pending=false;
+  try{ const w=await FS.handle.createWritable(); await w.write(JSON.stringify({app:"laerepladstjek",v:1,saved:new Date().toISOString(),state},null,1)); await w.close(); FS.lastMod=(await FS.handle.getFile()).lastModified; setSave("file"); }
+  catch(e){ console.warn(e); setSave("fileerr"); } finally{ FS.busy=false; }
+}
+function fsSchedule(){ clearTimeout(FS.timer); FS.timer=setTimeout(fsWrite,600); }
+async function fsLink(){ closePop(); try{ const h=await showSaveFilePicker({suggestedName:"laerepladstjek-data.json",types:FILE_TYPES}); FS.handle=h; FS.needPerm=false; await idbSet("file",h); await fsWrite(); renderBanner(); toast("Alt gemmes nu automatisk i "+h.name); }catch(e){ if(e&&e.name!=="AbortError") toast("Filen kunne ikke oprettes"); } }
+async function fsOpen(){ closePop(); try{ const [h]=await showOpenFilePicker({types:FILE_TYPES}); await fsRead(h); FS.handle=h; FS.needPerm=false; await idbSet("file",h); setSave("file"); renderBanner(); toast("Åbnet: "+h.name); }catch(e){ if(e&&e.name!=="AbortError") toast("Filen kunne ikke åbnes. Er det en Lærepladstjek-fil?"); } }
+async function fsUnlink(){ closePop(); FS.handle=null; FS.needPerm=false; await idbSet("file",null); setSave("local"); renderBanner(); toast("Gemmer nu kun i browseren"); }
+async function fsReconnect(){ try{ if((await FS.handle.requestPermission({mode:"readwrite"}))==="granted"){ FS.needPerm=false; await fsRead(FS.handle); renderBanner(); } }catch(e){ toast("Filen kunne ikke åbnes. Brug Eksport → Åbn datafil"); } }
+async function fsInit(){
+  if(!FS.ok){ renderBanner(); return; }
+  const h=await idbGet("file"); if(!h){ renderBanner(); return; }
+  FS.handle=h;
+  try{ if((await h.queryPermission({mode:"readwrite"}))==="granted") await fsRead(h); else FS.needPerm=true; }catch(e){ FS.handle=null; await idbSet("file",null); }
+  renderBanner();
+}
+window.addEventListener("focus",async()=>{ if(!FS.handle||FS.needPerm||FS.busy||FS.pending) return; try{ const f=await FS.handle.getFile(); if(f.lastModified>FS.lastMod+500){ await fsRead(FS.handle); toast("Opdateret fra "+FS.handle.name); } }catch(e){} });
+function persist(){ saveLocal(); if(FS.handle&&!FS.needPerm){ FS.pending=true; setSave("saving"); fsSchedule(); } else setSave("local"); }
+
+/* ---------- ændringer ---------- */
+function snap(){ undoStack.push(JSON.stringify(state)); if(undoStack.length>40) undoStack.shift(); $("#undoBtn").disabled=false; }
+function undo(){ const u=undoStack.pop(); if(!u) return; state=JSON.parse(u); persist(); render(); toast("Fortrudt"); $("#undoBtn").disabled=!undoStack.length; }
+function rowIndex(id){ return [...document.querySelectorAll("#gridwrap .namebtn")].findIndex(b=>b.dataset.stu===id); }
+function commit(followId){
+  const before=followId?rowIndex(followId):-1;
+  persist(); render();
+  if(!followId) return; const after=rowIndex(followId);
+  if(after<0||after===before) return;
+  const b=document.querySelector(`.namebtn[data-stu="${followId}"]`); if(!b) return;
+  b.scrollIntoView({block:"nearest"}); const tr=b.closest("tr"); tr.classList.add("moved"); setTimeout(()=>tr.classList.remove("moved"),1500);
+}
+function touch(s){ s.upd=Date.now(); }
+
+/* ---------- visning ---------- */
+function visible(){
+  const q=ui.q.trim().toLowerCase();
+  let list=state.students.filter(s=>(ui.hold==="all"||s.holdId===ui.hold) && (!q||s.name.toLowerCase().includes(q)||(s.firma||"").toLowerCase().includes(q)));
+  if(ui.view==="noaft") list=list.filter(s=>s.status<3);
+  if(ui.view==="follow") list=list.filter(s=>s.follow);
+  const hi=id=>state.holds.findIndex(h=>h.id===id);
+  const alpha=(a,b)=>collator.compare(a.name,b.name);
+  const key={hold:(a,b)=>hi(a.holdId)-hi(b.holdId),name:()=>0,status:(a,b)=>a.status-b.status,follow:(a,b)=>(b.follow?1:0)-(a.follow?1:0)}[ui.sort];
+  return list.sort((a,b)=>key(a,b)*ui.dir || (ui.sort==="name"?alpha(a,b)*ui.dir:alpha(a,b)));
+}
+function render(){ renderBanner(); renderOverview(); renderToolbar(); renderGrid(); if(ui.drawer) renderDrawer(); }
+function renderBanner(){
+  let h="";
+  if(FS.needPerm&&FS.handle) h+=`<div class="banner"><span>Lærepladstjek gemmer i <b>${esc(FS.handle.name)}</b>. Browseren skal have lov at åbne filen igen.</span><span class="spacer"></span><button class="btn small primary" data-act="fsReconnect">Åbn ${esc(FS.handle.name)}</button></div>`;
+  else if(FS.ok&&!FS.handle&&!state.demo) h+=`<div class="banner"><span><b>Gem i en fil.</b> Vælg fx en mappe i OneDrive, så ligger data sikkert og kan åbnes fra en anden computer.</span><span class="spacer"></span><button class="btn small primary" data-act="fsLink">Vælg hvor filen skal ligge</button><button class="btn small" data-act="fsOpen">Åbn eksisterende fil</button></div>`;
+  if(state.demo) h+=`<div class="banner"><span><b>Eksempeldata.</b> Eleverne og virksomhederne er opdigtede, så du kan se, hvordan det virker.</span><span class="spacer"></span><button class="btn small primary" data-act="startEmpty">Start med dine egne hold</button></div>`;
+  $("#bannerSlot").innerHTML=h;
+}
+function bar(list){
+  const n=list.length; if(!n) return `<div class="stack"></div>`;
+  const c=STEPS.map(()=>0); list.forEach(s=>c[s.status]++);
+  return `<div class="stack">${STEPS.map((st,i)=>c[i]?`<span style="width:${100*c[i]/n}%;background:${st.c}" title="${esc(st.n)}: ${c[i]}"></span>`:"").join("")}</div>`;
+}
+function renderOverview(){
+  const all=state.students; const n=all.length;
+  const reg=all.filter(s=>s.status===5).length, aft=all.filter(s=>s.status>=3).length, fol=all.filter(s=>s.follow).length;
+  let h=`<div class="ovhead">
+    <div class="kpi"><div class="n">${n}</div><div class="l">Elever</div></div>
+    <div class="kpi"><div class="n">${aft}</div><div class="l">Med aftale</div></div>
+    <div class="kpi"><div class="n">${reg}</div><div class="l">Registreret</div></div>
+    <div class="kpi"><div class="n">${n-aft}</div><div class="l">Uden aftale</div></div>
+    <div class="kpi"><div class="n">${fol}</div><div class="l">Følg op</div></div>
+    <div class="legend" style="margin-left:auto">${STEPS.map(s=>`<span><i class="dot" style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div></div>`;
+  state.holds.forEach(hd=>{
+    const L=all.filter(s=>s.holdId===hd.id); const a=L.filter(s=>s.status>=3).length;
+    h+=`<button class="ovrow ${ui.hold===hd.id?"on":""}" data-ovhold="${hd.id}" title="Vis kun ${esc(hd.name)}"><span class="hn"><i class="hdot" style="background:${hd.color}"></i><span>${esc(hd.name)}</span></span>${bar(L)}<span class="cnt">${a} af ${L.length} med aftale</span></button>`;
+  });
+  if(!state.holds.length) h+=`<div class="muted">Ingen hold endnu. Klik på <b>+ Elever</b> for at oprette et hold og sætte navne ind.</div>`;
+  $("#overview").innerHTML=h;
+}
+function renderToolbar(){
+  $("#holdFilter").innerHTML=`<option value="all">Alle hold</option>`+state.holds.map(h=>`<option value="${h.id}" ${ui.hold===h.id?"selected":""}>${esc(h.name)}</option>`).join("");
+  document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.view===ui.view));
+  document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on",b.dataset.sort===ui.sort));
+  $("#dirBtn").textContent="⇅ "+({hold:ui.dir>0?"første hold først":"sidste hold først",name:ui.dir>0?"A→Å":"Å→A",status:ui.dir>0?"mest brug for hjælp først":"længst fremme først",follow:ui.dir>0?"følg op først":"følg op sidst"}[ui.sort]);
+}
+function renderGrid(){
+  const S=state.settings; const rows=visible(); const wrap=$("#gridwrap");
+  $("#filterInfo").textContent=(rows.length!==state.students.length)?`${rows.length} af ${state.students.length} vist`:"";
+  if(!state.students.length){ wrap.innerHTML=`<div class="empty"><h3>Ingen elever endnu</h3><p>Opret et hold og sæt navnene ind, eller importér en elevliste fra Excel eller Studica.</p><p><button class="btn primary" data-act="add">+ Elever</button></p></div>`; return; }
+  let th=`<tr><th>Hold</th><th class="sticky">Elev</th>${S.showBy?"<th>By</th>":""}${S.showTlf?"<th>Tlf.</th>":""}${S.showAge?"<th>Alder</th>":""}<th>Kørekort</th><th>${esc(S.vfu1)}</th><th>${esc(S.vfu2)}</th><th>Status</th><th>Virksomhed</th><th title="Følg op">Følg op</th><th>Noter</th></tr>`;
+  let tb="";
+  rows.forEach(s=>{
+    const h=holdById(s.holdId)||{name:"?",color:"#888"}; const st=STEPS[s.status];
+    const kc={Ja:"ja",Nej:"nej","I gang":"igang"}[s.kore]||"";
+    const vf=(v,f)=>v?`<span class="vfu ${v}" title="${esc(f||"")}">${v==="done"?"✓ Gennemført":"Aftalt"}</span>`:`<span class="placeholder">–</span>`;
+    tb+=`<tr>
+      <td><button class="cellbtn" data-holdpick="${h.id}" title="Vis kun ${esc(h.name)}"><span class="hpill"><i class="hdot" style="background:${h.color}"></i>${esc(h.name)}</span></button></td>
+      <td class="sticky"><button class="cellbtn namebtn" data-stu="${s.id}" title="${esc(s.name)} – åbn elevkort"><span class="nm">${esc(s.name)}</span></button></td>
+      ${S.showBy?`<td><button class="cellbtn" data-edit="by" data-s="${s.id}">${s.by?esc(s.by):'<span class="placeholder">–</span>'}</button></td>`:""}
+      ${S.showTlf?`<td><button class="cellbtn num" data-edit="tlf" data-s="${s.id}">${s.tlf?esc(s.tlf):'<span class="placeholder">–</span>'}</button></td>`:""}
+      ${S.showAge?`<td><button class="cellbtn num" data-edit="alder" data-s="${s.id}">${s.alder?esc(s.alder):'<span class="placeholder">–</span>'}${+s.alder>=25?' <span class="age25" title="25 år eller ældre – kan være voksenlærling">25+</span>':""}</button></td>`:""}
+      <td><button class="cellbtn" data-cycle="kore" data-s="${s.id}" title="Klik for at skifte">${s.kore?`<span class="chip ${kc}">${esc(s.kore)}</span>`:'<span class="placeholder">–</span>'}</button></td>
+      <td><button class="cellbtn" data-cycle="vfu1" data-s="${s.id}" title="Klik for at skifte">${vf(s.vfu1,s.vfu1Firm)}</button></td>
+      <td><button class="cellbtn" data-cycle="vfu2" data-s="${s.id}" title="Klik for at skifte">${vf(s.vfu2,s.vfu2Firm)}</button></td>
+      <td><button class="cellbtn" data-status="${s.id}"><span class="spill" style="background:${st.c}">${esc(st.s)}</span></button></td>
+      <td><button class="cellbtn" data-edit="firma" data-s="${s.id}">${s.firma?esc(s.firma):'<span class="placeholder">–</span>'}</button></td>
+      <td><button class="cellbtn" data-flag="${s.id}" title="${s.follow?"Fjern følg op":"Markér til opfølgning"}"><span class="flag ${s.follow?"on":""}">⚑</span></button></td>
+      <td><button class="cellbtn" data-stu="${s.id}" data-focus="note"><span class="note">${s.note?esc(s.note):'<span class="placeholder">–</span>'}</span></button></td>
+    </tr>`;
+  });
+  const sl=wrap.scrollLeft, sc=wrap.scrollTop;
+  wrap.innerHTML=`<table class="grid"><thead>${th}</thead><tbody>${tb}</tbody></table>`;
+  wrap.scrollLeft=sl; wrap.scrollTop=sc;
+}
+
+/* ---------- popover ---------- */
+let popEl=null,popAnchor=null;
+function closePop(){ if(popEl){popEl.remove();popEl=null;popAnchor=null;} }
+function openPop(anchor,html,onMount){
+  closePop(); popAnchor=anchor; popEl=document.createElement("div"); popEl.className="pop"; popEl.innerHTML=html; document.body.appendChild(popEl);
+  const r=anchor.getBoundingClientRect(),pw=popEl.offsetWidth,ph=popEl.offsetHeight;
+  let x=Math.min(Math.max(8,r.left),innerWidth-pw-8), y=r.bottom+6; if(y+ph>innerHeight-8) y=Math.max(8,r.top-ph-6);
+  popEl.style.left=x+"px"; popEl.style.top=y+"px"; if(onMount) onMount(popEl);
+}
+const FIELD_LABEL={by:"By",tlf:"Telefon",alder:"Alder",firma:"Virksomhed"};
+function editPop(btn){
+  const s=stuById(btn.dataset.s), f=btn.dataset.edit;
+  openPop(btn,`<h4>${FIELD_LABEL[f]}<small>${esc(s.name)}</small></h4><div class="row"><input type="${f==="alder"?"number":"text"}" id="pv" value="${esc(s[f]||"")}" ${f==="alder"?'min="14" max="70"':""}><button class="btn small primary" data-pv-save>Gem</button></div>`,p=>{ const i=p.querySelector("#pv"); i.focus(); i.select(); });
+  popEl.dataset.s=s.id; popEl.dataset.f=f;
+}
+function statusPop(btn,sid){
+  const s=stuById(sid);
+  openPop(btn,`<h4>Lærepladssøgning<small>${esc(s.name)}</small></h4><div class="ladder">${STEPS.map((st,i)=>`<button data-setstatus="${i}" class="${s.status===i?"on":""}"><span class="st">${i}</span><i class="dot" style="background:${st.c}"></i>${esc(st.n)}</button>`).join("")}</div>`);
+  popEl.dataset.s=s.id;
+}
+function holdMenu(btn){
+  openPop(btn,`<h4>Hold</h4>${state.holds.map(h=>`<div class="row"><i class="hdot" style="background:${h.color}"></i><input type="text" data-hname="${h.id}" value="${esc(h.name)}" aria-label="Holdnavn"><button class="btn small danger" data-hdel="${h.id}" title="Slet holdet og dets elever">Slet</button></div>`).join("")||'<p class="muted">Ingen hold endnu.</p>'}
+    <div class="row"><input type="text" id="newHoldName" placeholder="Nyt hold, fx Hold 4 · 7/5"><button class="btn small primary" data-act="newHold">Opret</button></div>
+    <div class="note2">Navne gemmes, når du forlader feltet.</div>
+    <div class="menu"><hr><button data-act="showDemo">Vis eksempeldata</button></div>`);
+}
+function colsMenu(btn){
+  const S=state.settings;
+  openPop(btn,`<h4>Kolonner</h4>
+    <label class="opt"><input type="checkbox" data-col="showBy" ${S.showBy?"checked":""}> By</label>
+    <label class="opt"><input type="checkbox" data-col="showTlf" ${S.showTlf?"checked":""}> Telefon</label>
+    <label class="opt"><input type="checkbox" data-col="showAge" ${S.showAge?"checked":""}> Alder</label>
+    <div class="row" style="margin-top:6px"><input type="text" id="v1l" value="${esc(S.vfu1)}" aria-label="Navn på VFU 1"><input type="text" id="v2l" value="${esc(S.vfu2)}" aria-label="Navn på VFU 2"></div>
+    <div class="row"><button class="btn small primary" data-act="saveVfuLabels">Gem VFU-navne</button></div>
+    <div class="note2">Fx "VFU uge 39" og "VFU uge 44". Skjulte kolonner bliver stadig gemt.</div>`);
+}
+function exportMenu(btn){
+  openPop(btn,`<div class="menu">
+    <button data-x="csv">Gem som regneark (.csv til Excel)</button>
+    <button data-x="copy">Kopiér tabellen (sæt ind i Excel)</button><hr>
+    <button data-x="backup">Gem backup (.json)</button><button data-x="restore">Indlæs backup…</button>
+    ${FS.ok?`<hr>${FS.handle&&!FS.needPerm?`<button disabled style="opacity:.7">Gemmer i ${esc(FS.handle.name)}</button>`:""}<button data-act="fsLink">${FS.handle?"Gem i en ny datafil…":"Gem i en fil på computeren…"}</button><button data-act="fsOpen">Åbn datafil…</button>${FS.handle?`<button data-act="fsUnlink">Stop med at gemme i filen</button>`:""}`:""}
+  </div>`);
+}
+
+/* ---------- modal: tilføj elever / import ---------- */
+let modalEl=null,scrimEl=null;
+function ensureScrim(){ if(!scrimEl){ scrimEl=document.createElement("div"); scrimEl.className="scrim"; scrimEl.onclick=()=>{closeModal();closeDrawer();}; document.body.appendChild(scrimEl);} }
+function dropScrim(){ if(scrimEl&&!modalEl&&!ui.drawer){scrimEl.remove();scrimEl=null;} }
+function closeModal(){ if(modalEl){modalEl.remove();modalEl=null;} dropScrim(); }
+function openModal(html,onMount){ closeModal(); closePop(); ensureScrim(); modalEl=document.createElement("div"); modalEl.className="modal"; modalEl.setAttribute("role","dialog"); modalEl.innerHTML=html; document.body.appendChild(modalEl); if(onMount) onMount(modalEl); }
+const SENSITIVE=/cpr|personnummer|person nr/i, BIRTH=/fødsel/i, CPR_RX=/^(\d{6}-?\d{4}|\d{9})$/;
+function fixCase(n){ return n===n.toUpperCase()&&/[A-ZÆØÅ]/.test(n)? n.toLowerCase().replace(/(^|[\s\-(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):n; }
+function normName(x){ return String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.,;:]+(?=\s|$)/g,"").replace(/\s+/g," ").trim(); }
+function ageFrom(v){
+  const t=String(v).trim(); let d=null;
+  let m=t.match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{2,4})$/); if(m){ let y=+m[3]; if(y<100) y+= y>40?1900:2000; d=new Date(y,+m[2]-1,+m[1]); }
+  m=t.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) d=new Date(+m[1],+m[2]-1,+m[3]);
+  if(!d||isNaN(d)) return ""; const n=new Date(); let a=n.getFullYear()-d.getFullYear(); if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate())) a--; return a>10&&a<90?String(a):"";
+}
+/* Rækker -> {navn,by,tlf,alder}. Overskrifter genkendes; CPR springes altid over; fødselsdato bliver kun til en alder. */
+let IMPORT=null;
+function parseRows(rows){
+  rows=rows.map(r=>r.map(c=>String(c==null?"":c).trim())).filter(r=>r.some(Boolean));
+  if(!rows.length) return {list:[],blocked:[]};
+  const hi=rows.findIndex((r,i)=>i<10&&r.some(c=>/navn|elev/i.test(c)));
+  const blocked=[]; let out=[];
+  if(hi>=0){
+    const H=rows[hi]; const find=rx=>H.findIndex(c=>rx.test(c));
+    let ni=find(/elevnavn|^navn$|fulde navn/i); if(ni<0) ni=find(/navn|elev/i);
+    const fi=find(/^fornavn/i), ei=find(/^efternavn/i);
+    const bi=find(/^by$|bopæl|postdistrikt|^by /i), ti=find(/tlf|telefon|mobil/i), ai=find(/^alder$|^år$/i), di=find(BIRTH);
+    H.forEach((c,i)=>{ if(SENSITIVE.test(c)) blocked.push(c); });
+    rows.slice(hi+1).forEach(r=>{
+      let name = fi>=0&&ei>=0 ? (r[fi]+" "+r[ei]).trim() : (r[ni]||"");
+      if(!name) return;
+      const tlf=ti>=0?r[ti]:"";
+      out.push({name:fixCase(name),by:bi>=0?r[bi]:"",tlf:CPR_RX.test(tlf.replace(/\s/g,""))?"":tlf,alder:ai>=0?r[ai]:(di>=0?ageFrom(r[di]):"")});
+    });
+    if(di>=0) blocked.push(H[di]+" (kun alder beregnet)");
+  } else {
+    rows.forEach(r=>{ const name=r[0]; if(!name||CPR_RX.test(name.replace(/\s/g,""))) return;
+      const rest=r.slice(1).filter(c=>!CPR_RX.test(c.replace(/\s/g,"")));
+      out.push({name:fixCase(name.replace(/^\s*\d+[.)]\s*/,"")),by:rest.find(c=>/[a-zæøå]/i.test(c)&&!/^\d/.test(c))||"",tlf:rest.find(c=>/^[\d +]{8,}$/.test(c))||"",alder:rest.find(c=>/^\d{2}$/.test(c))||""}); });
+  }
+  return {list:out,blocked};
+}
+function addModal(){
+  IMPORT=null;
+  openModal(`<h2>Tilføj elever</h2><p class="lead">Vælg holdet, og sæt elevlisten ind – fx kopieret fra Excel eller Studica med overskrifter. Kolonner som navn, by, telefon og alder genkendes. CPR-numre springes altid over, og en fødselsdato bliver kun til en alder.</p>
+    <div class="two"><div class="field"><span>Hold</span><select id="mHold">${state.holds.map(h=>`<option value="${h.id}" ${ui.hold===h.id?"selected":""}>${esc(h.name)}</option>`).join("")}<option value="__new" ${state.holds.length?"":"selected"}>+ Nyt hold…</option></select></div>
+    <div class="field" id="mNewWrap"><span>Navn på nyt hold</span><input type="text" id="mNew" placeholder="Fx Hold 1 · Søren · 15/1"></div></div>
+    <div class="drop" id="mDrop">Træk en Excel-fil herind eller <button class="btn small" data-act="pickFile">vælg fil…</button></div>
+    <div class="field"><span>…eller sæt ind her (ét navn pr. linje eller en tabel fra Excel)</span><textarea id="mTa" placeholder="Elevnavn	By	Tlf	Alder"></textarea></div>
+    <div class="impsum" id="mSum">Ingen elever fundet endnu.</div>
+    <div class="foot"><button class="btn" data-act="closeModal">Annullér</button><button class="btn primary" data-act="doAdd">Tilføj elever</button></div>`, m=>{
+      const upd=()=>{ m.querySelector("#mNewWrap").hidden=m.querySelector("#mHold").value!=="__new"; summarize(); };
+      m.querySelector("#mHold").onchange=upd;
+      m.querySelector("#mTa").oninput=()=>{ IMPORT=null; summarize(); };
+      const d=m.querySelector("#mDrop");
+      d.ondragover=e=>{e.preventDefault();d.classList.add("over");}; d.ondragleave=()=>d.classList.remove("over");
+      d.ondrop=e=>{e.preventDefault();d.classList.remove("over"); if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);};
+      upd(); m.querySelector(state.holds.length?"#mTa":"#mNew").focus();
+    });
+}
+function currentImport(){
+  if(IMPORT) return IMPORT;
+  const t=modalEl.querySelector("#mTa").value; if(!t.trim()) return {list:[],blocked:[]};
+  const rows = t.includes("\t") ? t.split(/\r?\n/).map(l=>l.split("\t")) : t.split(/[\r\n;,]+/).map(l=>[l]);
+  return parseRows(rows);
+}
+function summarize(){
+  if(!modalEl) return; const imp=currentImport(); const el=modalEl.querySelector("#mSum");
+  const hid=modalEl.querySelector("#mHold").value;
+  const exist=state.students.filter(s=>s.holdId===hid).map(s=>normName(s.name));
+  const upd=imp.list.filter(x=>exist.includes(normName(x.name))).length;
+  el.innerHTML = imp.list.length ? `<b>${imp.list.length}</b> elever fundet${upd?` · ${upd} findes allerede på holdet og bliver opdateret`:""}${imp.list.some(x=>x.tlf||x.by||x.alder)?" · med by/tlf/alder":""}${imp.blocked.length?`<div class="note2">🔒 Springes over: ${esc(imp.blocked.join(", "))}</div>`:""}` : "Ingen elever fundet endnu.";
+}
+function loadXLSX(){ if(window.XLSX) return Promise.resolve(window.XLSX); return new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload=()=>window.XLSX?res(window.XLSX):rej(new Error("load")); sc.onerror=()=>rej(new Error("net")); document.head.appendChild(sc); }); }
+async function readFile(f){
+  try{
+    let rows;
+    if(/\.(csv|txt)$/i.test(f.name)){ const t=await f.text(); const sep=t.split("\n")[0].includes(";")?";":(t.includes("\t")?"\t":","); rows=t.split(/\r?\n/).map(l=>l.split(sep).map(c=>c.replace(/^"|"$/g,""))); }
+    else{ const X=await loadXLSX(); const wb=X.read(await f.arrayBuffer(),{type:"array",cellNF:true}); const ws=wb.Sheets[wb.SheetNames[0]]; const R=X.utils.decode_range(ws["!ref"]); rows=[];
+      for(let r=R.s.r;r<=R.e.r;r++){ const row=[]; for(let c=R.s.c;c<=R.e.c;c++){ const cell=ws[X.utils.encode_cell({r,c})]; let v="";
+        if(cell&&cell.v!=null){ if(cell.t==="n"&&cell.z&&X.SSF.is_date(cell.z)){ const d=X.SSF.parse_date_code(cell.v); v=pad2(d.d)+"."+pad2(d.m)+"."+d.y; } else v=String(cell.v); } row.push(v);} rows.push(row); } }
+    IMPORT=parseRows(rows); modalEl.querySelector("#mTa").value=""; modalEl.querySelector("#mTa").placeholder="Indlæst fra "+f.name; summarize();
+  }catch(e){ toast(e&&e.message==="net"?"Excel-læseren kunne ikke hentes. Kopiér cellerne i Excel og sæt dem ind i stedet.":"Filen kunne ikke læses"); }
+}
+function doAdd(){
+  const imp=currentImport(); if(!imp.list.length){ toast("Der er ingen elever at tilføje"); return; }
+  let hid=modalEl.querySelector("#mHold").value;
+  snap();
+  if(hid==="__new"&&state.demo){ const st=state.settings; state=blank(); state.settings=st; }
+  if(hid==="__new"){ const nm=modalEl.querySelector("#mNew").value.trim()||("Hold "+(state.holds.length+1)); const h={id:uid(),name:nm,color:HCOL[state.holds.length%HCOL.length]}; state.holds.push(h); hid=h.id; }
+  if(state.demo){ /* første rigtige elever: eksempeldata ryddes, holdnavnet bevares */ const keep=holdById(hid); const st=state.settings; state=blank(); state.settings=st; state.holds=[{id:keep.id,name:keep.name,color:HCOL[0]}]; }
+  let added=0,updated=0;
+  imp.list.forEach(x=>{
+    let s=state.students.find(z=>z.holdId===hid&&normName(z.name)===normName(x.name));
+    if(!s){ s=newStudent(hid,x.name); state.students.push(s); added++; } else updated++;
+    ["by","tlf","alder"].forEach(k=>{ if(x[k]) s[k]=x[k]; });
+  });
+  ui.hold=hid; closeModal(); commit(); toast(`${added} elever tilføjet${updated?`, ${updated} opdateret`:""}`,"Fortryd",undo);
+}
+
+/* ---------- elevkort ---------- */
+let drawerEl=null;
+function openDrawer(id,focus){ ui.drawer=id; closePop(); closeModal(); ensureScrim(); renderDrawer(); if(focus){ const f=drawerEl.querySelector("#d_"+focus); if(f) f.focus(); } }
+function closeDrawer(){ ui.drawer=null; if(drawerEl){drawerEl.remove();drawerEl=null;} dropScrim(); }
+function fmtDate(t){ return t?new Date(t).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}):""; }
+function renderDrawer(){
+  const s=stuById(ui.drawer); if(!s){ closeDrawer(); return; }
+  const S=state.settings; const order=visible().map(x=>x.id); const idx=order.indexOf(s.id);
+  const fid=document.activeElement&&document.activeElement.id;
+  if(!drawerEl){ drawerEl=document.createElement("aside"); drawerEl.className="drawer"; drawerEl.setAttribute("role","dialog"); document.body.appendChild(drawerEl); }
+  const seg=(key,opts)=>`<div class="segsm">${opts.map(([v,l])=>`<button data-dset="${key}" data-val="${esc(v)}" class="${(s[key]||"")===v?"on":""}">${l}</button>`).join("")}</div>`;
+  drawerEl.innerHTML=`<div class="dhead"><button class="btn small" data-dact="prev" ${idx<=0?"disabled":""}>←</button><button class="btn small" data-dact="next" ${idx<0||idx>=order.length-1?"disabled":""}>→</button><span class="spacer"></span><button class="btn small ghost" data-dact="close">Luk ✕</button></div>
+    <input class="dn" id="d_name" value="${esc(s.name)}" aria-label="Elevens navn">
+    <div class="muted" style="font-size:12.5px;margin-top:6px">Sidst ændret ${fmtDate(s.upd)}</div>
+    <section><h3>Lærepladssøgning</h3><div class="ladder">${STEPS.map((st,i)=>`<button data-dstatus="${i}" class="${s.status===i?"on":""}"><span class="st">${i}</span><i class="dot" style="background:${st.c}"></i>${esc(st.n)}</button>`).join("")}</div>
+      <div class="field" style="margin-top:10px"><span>Virksomhed</span><input type="text" id="d_firma" value="${esc(s.firma)}" placeholder="Fx Tømrerfirmaet Holm"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="d_follow" ${s.follow?"checked":""}> Følg op</label></section>
+    <section><h3>Stamdata</h3>
+      <div class="field"><span>Hold</span><select id="d_hold">${state.holds.map(h=>`<option value="${h.id}" ${h.id===s.holdId?"selected":""}>${esc(h.name)}</option>`).join("")}</select></div>
+      <div class="three"><div class="field"><span>By</span><input type="text" id="d_by" value="${esc(s.by)}"></div><div class="field"><span>Tlf.</span><input type="text" id="d_tlf" value="${esc(s.tlf)}"></div><div class="field"><span>Alder</span><input type="number" id="d_alder" value="${esc(s.alder)}" min="14" max="70"></div></div>
+      <div class="field"><span>Kørekort</span>${seg("kore",[["","–"],["Ja","Ja"],["Nej","Nej"],["I gang","I gang"]])}</div></section>
+    <section><h3>VFU</h3>
+      <div class="field"><span>${esc(S.vfu1)}</span>${seg("vfu1",[["","–"],["aftalt","Aftalt"],["done","Gennemført"]])}<input type="text" id="d_vfu1Firm" value="${esc(s.vfu1Firm)}" placeholder="Virksomhed" style="margin-top:6px"></div>
+      <div class="field"><span>${esc(S.vfu2)}</span>${seg("vfu2",[["","–"],["aftalt","Aftalt"],["done","Gennemført"]])}<input type="text" id="d_vfu2Firm" value="${esc(s.vfu2Firm)}" placeholder="Virksomhed" style="margin-top:6px"></div></section>
+    <section><h3>Noter</h3><textarea id="d_note" placeholder="Aftaler, næste skridt, kontaktpersoner…">${esc(s.note)}</textarea></section>
+    <section><button class="btn small danger" data-dact="del">Slet ${esc(s.name)}</button></section>`;
+  if(fid){ const f=drawerEl.querySelector("#"+fid); if(f) f.focus(); }
+}
+let inTimer=null;
+function drawerInput(e){
+  const s=stuById(ui.drawer); if(!s) return; const id=e.target.id; if(!id||!id.startsWith("d_")) return;
+  const k=id.slice(2);
+  if(k==="follow"){ snap(); s.follow=e.target.checked; touch(s); commit(); return; }
+  if(k==="hold"){ snap(); s.holdId=e.target.value; touch(s); commit(); return; }
+  s[k]=e.target.value; touch(s);
+  clearTimeout(inTimer); inTimer=setTimeout(()=>{ persist(); renderOverview(); renderGrid(); },500);
+}
+
+/* ---------- eksport ---------- */
+function tableRows(){
+  const S=state.settings;
+  const head=["Hold","Elev","By","Tlf.","Alder","Kørekort",S.vfu1,S.vfu1+" virksomhed",S.vfu2,S.vfu2+" virksomhed","Status","Virksomhed","Følg op","Noter","Sidst ændret"];
+  const v=x=>x==="done"?"Gennemført":x==="aftalt"?"Aftalt":"";
+  return [head,...visible().map(s=>[(holdById(s.holdId)||{}).name||"",s.name,s.by,s.tlf,s.alder,s.kore,v(s.vfu1),s.vfu1Firm,v(s.vfu2),s.vfu2Firm,STEPS[s.status].n,s.firma,s.follow?"Ja":"",(s.note||"").replace(/\s+/g," "),fmtDate(s.upd)])];
+}
+function download(name,data,mime){ const url=URL.createObjectURL(new Blob([data],{type:mime})); const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000); }
+function copyText(t,msg){ const done=()=>toast(msg||"Kopieret"); try{ navigator.clipboard.writeText(t).then(done,()=>fb()); }catch(e){ fb(); } function fb(){ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){toast("Kopiering blev blokeret");} ta.remove(); } }
+function doExport(k){
+  closePop(); const d=new Date().toISOString().slice(0,10);
+  if(k==="csv") download(`laerepladstjek-${d}.csv`,"﻿"+tableRows().map(r=>r.map(c=>{c=String(c??""); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";")).join("\r\n"),"text/csv");
+  if(k==="copy") copyText(tableRows().map(r=>r.map(c=>String(c??"").replace(/\t/g," ")).join("\t")).join("\n"),"Tabellen er kopieret – sæt den ind i Excel");
+  if(k==="backup") download(`laerepladstjek-backup-${d}.json`,JSON.stringify({app:"laerepladstjek",v:1,saved:d,state},null,1),"application/json");
+  if(k==="restore") $("#fileIn").click();
+}
+$("#fileIn").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); const s=migrate(d.state||d); if(!s) throw 0; snap(); state=s; persist(); render(); toast("Backup indlæst","Fortryd",undo); }catch(err){ toast("Filen er ikke en Lærepladstjek-backup"); } }; r.readAsText(f); e.target.value=""; };
+$("#impFile").onchange=e=>{ const f=e.target.files[0]; if(f) readFile(f); e.target.value=""; };
+
+/* ---------- tema, toast ---------- */
+let theme=null; try{ theme=localStorage.getItem(LS_KEY+".theme"); }catch(e){}
+const isDark=()=>theme?theme==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+function applyTheme(){ const r=document.documentElement; if(theme) r.setAttribute("data-theme",theme); else r.removeAttribute("data-theme"); $("#themeBtn").textContent=isDark()?"☀ Lys":"☾ Mørk"; }
+let toastEl=null,toastT=null;
+function toast(msg,...acts){ if(toastEl) toastEl.remove(); clearTimeout(toastT); toastEl=document.createElement("div"); toastEl.className="toast"; toastEl.setAttribute("role","status"); toastEl.textContent=msg;
+  for(let k=0;k+1<acts.length;k+=2){ const b=document.createElement("button"); b.textContent=acts[k]; const fn=acts[k+1]; b.onclick=()=>{ fn(); if(toastEl){toastEl.remove();toastEl=null;} }; toastEl.appendChild(b); }
+  document.body.appendChild(toastEl); toastT=setTimeout(()=>{ if(toastEl){toastEl.remove();toastEl=null;} },acts.length?6000:3500); }
+const pendingDel={};
+function confirmTwice(key,btn,label){ if(pendingDel[key]&&Date.now()-pendingDel[key]<4000){ delete pendingDel[key]; return true; } pendingDel[key]=Date.now(); btn.textContent=label; return false; }
+
+/* ---------- klik ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-act]");
+  if(popEl&&!popEl.contains(e.target)&&(!t||t!==popAnchor)) closePop();
+  if(!t) return; const act=t.dataset.act;
+  if(act==="add"||t.id==="addBtn") return addModal();
+  if(act==="closeModal") return closeModal();
+  if(act==="doAdd") return doAdd();
+  if(act==="pickFile") return $("#impFile").click();
+  if(act==="fsLink") return fsLink(); if(act==="fsOpen") return fsOpen(); if(act==="fsUnlink") return fsUnlink(); if(act==="fsReconnect") return fsReconnect();
+  if(act==="startEmpty"){ snap(); state=blank(); ui.hold="all"; persist(); render(); return addModal(); }
+  if(act==="showDemo"){ closePop(); snap(); state=demo(); ui.hold="all"; persist(); render(); toast("Eksempeldata vist","Fortryd",undo); return; }
+  if(act==="newHold"){ const n=popEl.querySelector("#newHoldName").value.trim(); if(!n){ popEl.querySelector("#newHoldName").focus(); return; } snap(); if(state.demo){ state=blank(); } state.holds.push({id:uid(),name:n,color:HCOL[state.holds.length%HCOL.length]}); commit(); holdMenu($("#holdBtn")); return; }
+  if(act==="saveVfuLabels"){ snap(); state.settings.vfu1=popEl.querySelector("#v1l").value.trim()||"VFU 1"; state.settings.vfu2=popEl.querySelector("#v2l").value.trim()||"VFU 2"; commit(); closePop(); return; }
+  if(t.id==="themeBtn"){ theme=isDark()?"light":"dark"; try{localStorage.setItem(LS_KEY+".theme",theme);}catch(err){} applyTheme(); return; }
+  if(t.id==="undoBtn") return undo();
+  if(t.id==="holdBtn") return popAnchor===t?closePop():holdMenu(t);
+  if(t.id==="exportBtn") return popAnchor===t?closePop():exportMenu(t);
+  if(t.id==="colsBtn") return popAnchor===t?closePop():colsMenu(t);
+  if(t.dataset.view){ ui.view=t.dataset.view; render(); return; }
+  if(t.dataset.sort){ if(ui.sort===t.dataset.sort) ui.dir*=-1; else { ui.sort=t.dataset.sort; ui.dir=1; } renderToolbar(); renderGrid(); return; }
+  if(t.id==="dirBtn"){ ui.dir*=-1; renderToolbar(); renderGrid(); return; }
+  if(t.dataset.ovhold){ ui.hold = ui.hold===t.dataset.ovhold?"all":t.dataset.ovhold; render(); return; }
+  if(t.dataset.holdpick){ ui.hold = ui.hold===t.dataset.holdpick?"all":t.dataset.holdpick; render(); return; }
+  if(t.dataset.stu) return openDrawer(t.dataset.stu,t.dataset.focus);
+  if(t.dataset.edit) return popAnchor===t?closePop():editPop(t);
+  if(t.dataset.status) return popAnchor===t?closePop():statusPop(t,t.dataset.status);
+  if(t.dataset.cycle){ const s=stuById(t.dataset.s), k=t.dataset.cycle, L=k==="kore"?KORE:VFUS; snap(); s[k]=L[(L.indexOf(s[k]||"")+1)%L.length]; touch(s); commit(s.id); return; }
+  if(t.dataset.flag){ const s=stuById(t.dataset.flag); snap(); s.follow=!s.follow; touch(s); commit(s.id); return; }
+  if(popEl&&popEl.contains(t)){
+    if(t.hasAttribute("data-pv-save")){ const s=stuById(popEl.dataset.s); snap(); s[popEl.dataset.f]=popEl.querySelector("#pv").value.trim(); touch(s); closePop(); commit(s.id); return; }
+    if(t.dataset.setstatus!==undefined){ const s=stuById(popEl.dataset.s); snap(); s.status=+t.dataset.setstatus; touch(s); closePop(); commit(s.id); return; }
+    if(t.dataset.hdel){ const h=holdById(t.dataset.hdel); const n=state.students.filter(s=>s.holdId===h.id).length; if(!confirmTwice("h"+h.id,t,`Slet + ${n} elever?`)) return; snap(); state.holds=state.holds.filter(x=>x.id!==h.id); state.students=state.students.filter(s=>s.holdId!==h.id); if(ui.hold===h.id) ui.hold="all"; commit(); holdMenu($("#holdBtn")); toast(`${h.name} er slettet`,"Fortryd",undo); return; }
+    if(t.dataset.x) return doExport(t.dataset.x);
+  }
+  if(drawerEl&&drawerEl.contains(t)){
+    const s=stuById(ui.drawer);
+    if(t.dataset.dstatus!==undefined){ snap(); s.status=+t.dataset.dstatus; touch(s); commit(s.id); return; }
+    if(t.dataset.dset){ snap(); s[t.dataset.dset]=t.dataset.val; touch(s); commit(s.id); return; }
+    const a=t.dataset.dact;
+    if(a==="close") return closeDrawer();
+    if(a==="prev"||a==="next"){ const o=visible().map(x=>x.id); const i=o.indexOf(s.id)+(a==="prev"?-1:1); if(o[i]){ ui.drawer=o[i]; renderDrawer(); } return; }
+    if(a==="del"){ if(!confirmTwice("s"+s.id,t,"Klik igen for at slette")) return; snap(); state.students=state.students.filter(x=>x.id!==s.id); closeDrawer(); commit(); toast(s.name+" er slettet","Fortryd",undo); return; }
+  }
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="holdFilter"){ ui.hold=e.target.value; render(); return; }
+  if(e.target.dataset&&e.target.dataset.col){ snap(); state.settings[e.target.dataset.col]=e.target.checked; commit(); return; }
+  if(e.target.dataset&&e.target.dataset.hname){ const h=holdById(e.target.dataset.hname); const v=e.target.value.trim(); if(v&&v!==h.name){ snap(); h.name=v; commit(); } return; }
+  if(drawerEl&&drawerEl.contains(e.target)&&(e.target.id==="d_follow"||e.target.id==="d_hold")) drawerInput(e);
+});
+document.addEventListener("input",e=>{ if(drawerEl&&drawerEl.contains(e.target)&&e.target.id!=="d_follow"&&e.target.id!=="d_hold") drawerInput(e); });
+$("#search").oninput=e=>{ ui.q=e.target.value; renderGrid(); };
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); undo(); return; }
+  if(e.key==="Escape"){ if(popEl) closePop(); else if(modalEl) closeModal(); else if(ui.drawer) closeDrawer(); return; }
+  if(e.key==="Enter"&&popEl&&e.target.id==="pv"){ e.preventDefault(); popEl.querySelector("[data-pv-save]").click(); }
+  if(e.key==="Enter"&&popEl&&e.target.id==="newHoldName"){ e.preventDefault(); popEl.querySelector("[data-act=newHold]").click(); }
+});
+
+applyTheme(); render(); setSave("local"); fsInit();
+})();
+</script>
+</body>
+</html>
