@@ -223,6 +223,7 @@ td.cell.sumcell{width:60px}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:9px;font-size:13px;z-index:60;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
 .toast button{margin-left:10px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font-size:12px}
+body.private #dNote:not(:focus){filter:blur(6px);user-select:none;cursor:pointer}
 .foot-note{color:var(--muted);font-size:12px;padding-block:14px 30px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .legendrow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);padding:8px 0 0}
 .legendrow span{display:inline-flex;align-items:center;gap:6px}
@@ -251,6 +252,7 @@ td.cell.sumcell{width:60px}
       <button class="btn ghost small" id="holdMenuBtn" aria-label="Holdmenu">Hold ▾</button>
     </div>
     <div class="spacer"></div>
+    <button class="btn ghost" id="privBtn" title="Slør noterne i elevkortet, så de ikke kan læses over skulderen">🙈 Skjul noter</button>
     <button class="btn ghost" id="themeBtn" title="Skift mellem lyst og mørkt tema">☾ Mørk</button>
     <span class="save" id="saveState"><i></i><span>Gemt i denne browser</span></span>
     <button class="btn" id="undoBtn" title="Fortryd (Ctrl+Z)" disabled>↶ Fortryd</button>
@@ -1299,7 +1301,10 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- start ---------- */
-applyTheme(); applyOv(); render(); setSave("local"); if(STANDALONE) fsInit(); else connectCloud();
+let priv=false; try{ priv=localStorage.getItem(LS_KEY+".private")==="1"; }catch(e){}
+function applyPriv(){ document.body.classList.toggle("private",priv); const b=$("#privBtn"); b.textContent=priv?"👁 Vis noter":"🙈 Skjul noter"; b.setAttribute("aria-pressed",String(priv)); }
+$("#privBtn").addEventListener("click",()=>{ priv=!priv; try{ localStorage.setItem(LS_KEY+".private",priv?"1":"0"); }catch(e){} applyPriv(); });
+applyPriv(); applyTheme(); applyOv(); render(); setSave("local"); if(STANDALONE) fsInit(); else connectCloud();
 })();
 </script>
 

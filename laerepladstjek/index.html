@@ -162,6 +162,8 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:10
 .segsm button.on{background:var(--ink);color:var(--bg)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:9px;font-size:13px;z-index:60;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
 .toast button{margin-left:10px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font-size:12px}
+body.private .note,body.private #d_note:not(:focus){filter:blur(6px);user-select:none}
+body.private #d_note:not(:focus){cursor:pointer}
 .foot-note{color:var(--muted);font-size:12px;padding-block:12px 30px}
 @media (max-width:640px){
   .brand h1{font-size:24px}.brand .sub{display:none}
@@ -194,6 +196,7 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:10
       <div class="seg" id="sortSeg"><button data-sort="hold">Hold</button><button data-sort="name">Navn</button><button data-sort="status">Status</button><button data-sort="follow">Følg op</button></div>
       <button class="btn small ghost" id="dirBtn">⇅</button></div>
     <div class="tgroup" style="margin-left:auto"><span class="filterinfo" id="filterInfo"></span>
+      <button class="btn small ghost" id="privBtn" title="Slør noterne, så de ikke kan læses over skulderen">🙈 Skjul noter</button>
       <button class="btn small ghost" id="colsBtn">⚙ Kolonner</button>
       <input class="search" id="search" type="search" placeholder="Find elev…" aria-label="Find elev"></div>
   </div>
@@ -672,7 +675,10 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&popEl&&e.target.id==="newHoldName"){ e.preventDefault(); popEl.querySelector("[data-act=newHold]").click(); }
 });
 
-applyTheme(); render(); setSave("local"); fsInit();
+let priv=false; try{ priv=localStorage.getItem(LS_KEY+".private")==="1"; }catch(e){}
+function applyPriv(){ document.body.classList.toggle("private",priv); const b=$("#privBtn"); b.textContent=priv?"👁 Vis noter":"🙈 Skjul noter"; b.setAttribute("aria-pressed",String(priv)); }
+$("#privBtn").addEventListener("click",()=>{ priv=!priv; try{ localStorage.setItem(LS_KEY+".private",priv?"1":"0"); }catch(e){} applyPriv(); });
+applyPriv(); applyTheme(); render(); setSave("local"); fsInit();
 })();
 </script>
 </body>
