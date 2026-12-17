@@ -462,37 +462,57 @@ function ageFrom(v){
   m=t.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) d=new Date(+m[1],+m[2]-1,+m[3]);
   if(!d||isNaN(d)) return ""; const n=new Date(); let a=n.getFullYear()-d.getFullYear(); if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate())) a--; return a>10&&a<90?String(a):"";
 }
-/* Rækker -> {navn,by,tlf,alder}. Overskrifter genkendes; CPR springes altid over; fødselsdato bliver kun til en alder. */
+/* CPR -> alder. Kun alderen bruges; selve CPR-nummeret gemmes aldrig. */
+function ageFromCpr(v){
+  const t=String(v).replace(/\s|-/g,""); if(!/^\d{10}$/.test(t)) return "";
+  const dd=+t.slice(0,2), mm=+t.slice(2,4), yy=+t.slice(4,6), c=+t[6];
+  let y = c<=3 ? 1900+yy : (c===4||c===9) ? (yy<=36?2000:1900)+yy : (yy<=57?2000:1800)+yy;
+  const d=new Date(y,mm-1,dd); if(isNaN(d)||d.getMonth()!==mm-1) return "";
+  const n=new Date(); let a=n.getFullYear()-y; if(n<new Date(n.getFullYear(),mm-1,dd)) a--; return a>10&&a<90?String(a):"";
+}
+/* Rækker -> {name,by,tlf,alder,hold,firma}. Kun de kolonner, appen bruger, bliver læst.
+   CPR og fødselsdato bliver kun til en alder; værge-CPR, SPS, e-mail, adresse m.m. bliver ikke læst. */
 let IMPORT=null;
 function parseRows(rows){
   rows=rows.map(r=>r.map(c=>String(c==null?"":c).trim())).filter(r=>r.some(Boolean));
-  if(!rows.length) return {list:[],blocked:[]};
+  if(!rows.length) return {list:[],blocked:[],holdCol:false};
   const hi=rows.findIndex((r,i)=>i<10&&r.some(c=>/navn|elev/i.test(c)));
-  const blocked=[]; let out=[];
+  const blocked=[]; let out=[]; let holdCol=false;
   if(hi>=0){
     const H=rows[hi]; const find=rx=>H.findIndex(c=>rx.test(c));
-    let ni=find(/elevnavn|^navn$|fulde navn/i); if(ni<0) ni=find(/navn|elev/i);
-    const fi=find(/^fornavn/i), ei=find(/^efternavn/i);
-    const bi=find(/^by$|bopæl|postdistrikt|^by /i), ti=find(/tlf|telefon|mobil/i), ai=find(/^alder$|^år$/i), di=find(BIRTH);
-    H.forEach((c,i)=>{ if(SENSITIVE.test(c)) blocked.push(c); });
+    let ni=find(/elevnavn|^navn$|fulde navn/i); if(ni<0) ni=find(/^elev$|navn/i);
+    const fi=find(/(^|\s)fornavn/i), ei=find(/(^|\s)efternavn/i);
+    const bi=find(/postnummer og by|^by$|bopæl|postdistrikt|^by /i), ti=find(/tlf|telefon|mobil/i), ai=find(/^alder$|^år$/i), di=find(BIRTH);
+    const ci=H.findIndex(c=>/cpr|personnummer/i.test(c)&&!/værge|forælder|mor|far/i.test(c));
+    let hcol=find(/navn\s*-\s*klasse|klassenavn|^hold$|^holdnavn$/i); if(hcol<0) hcol=find(/klasse-?id|^klasse$/i);
+    const sci=find(/^start klasse$/i), li=find(/^lærested$/i);
+    holdCol=hcol>=0;
+    H.forEach((c,i)=>{ if(SENSITIVE.test(c) && i!==ci) blocked.push(c); });
     rows.slice(hi+1).forEach(r=>{
       let name = fi>=0&&ei>=0 ? (r[fi]+" "+r[ei]).trim() : (r[ni]||"");
-      if(!name) return;
+      if(!name||CPR_RX.test(name.replace(/\s|-/g,""))) return;
       const tlf=ti>=0?r[ti]:"";
-      out.push({name:fixCase(name),by:bi>=0?r[bi]:"",tlf:CPR_RX.test(tlf.replace(/\s/g,""))?"":tlf,alder:ai>=0?r[ai]:(di>=0?ageFrom(r[di]):"")});
+      let alder = ai>=0 ? r[ai] : di>=0 ? ageFrom(r[di]) : ci>=0 ? ageFromCpr(r[ci]) : "";
+      let hold = hcol>=0 ? r[hcol] : "";
+      if(hold && sci>=0 && r[sci]){ const m=r[sci].match(/^(\d{1,2})[.\-/](\d{1,2})/)||r[sci].match(/^\d{4}-(\d{2})-(\d{2})/); if(m) hold += m.length&&r[sci].includes("-")&&/^\d{4}/.test(r[sci]) ? ` · ${+m[2]}/${+m[1]}` : ` · ${+m[1]}/${+m[2]}`; }
+      out.push({name:fixCase(name),by:bi>=0?r[bi]:"",tlf:CPR_RX.test(tlf.replace(/\s|-/g,""))?"":tlf,alder,hold,firma:li>=0?r[li]:""});
     });
+    if(ci>=0) blocked.push(H[ci]+" (kun alder beregnet)");
     if(di>=0) blocked.push(H[di]+" (kun alder beregnet)");
+    // fælles forstavelse i holdnavne fjernes, fx "GF2 Tømrer - Hold 1 Nør" -> "Hold 1 Nør"
+    const hs=[...new Set(out.map(x=>x.hold).filter(Boolean))];
+    if(hs.length>1){ let pre=hs[0]; hs.forEach(h=>{ while(pre&&!h.startsWith(pre)) pre=pre.slice(0,-1); }); const cut=pre.lastIndexOf(" - "); if(cut>0) out.forEach(x=>{ if(x.hold.startsWith(pre.slice(0,cut+3))) x.hold=x.hold.slice(cut+3); }); }
   } else {
-    rows.forEach(r=>{ const name=r[0]; if(!name||CPR_RX.test(name.replace(/\s/g,""))) return;
-      const rest=r.slice(1).filter(c=>!CPR_RX.test(c.replace(/\s/g,"")));
-      out.push({name:fixCase(name.replace(/^\s*\d+[.)]\s*/,"")),by:rest.find(c=>/[a-zæøå]/i.test(c)&&!/^\d/.test(c))||"",tlf:rest.find(c=>/^[\d +]{8,}$/.test(c))||"",alder:rest.find(c=>/^\d{2}$/.test(c))||""}); });
+    rows.forEach(r=>{ const name=r[0]; if(!name||CPR_RX.test(name.replace(/\s|-/g,""))) return;
+      const rest=r.slice(1).filter(c=>!CPR_RX.test(c.replace(/\s|-/g,"")));
+      out.push({name:fixCase(name.replace(/^\s*\d+[.)]\s*/,"")),by:rest.find(c=>/[a-zæøå]/i.test(c)&&!/^\d/.test(c))||"",tlf:rest.find(c=>/^[\d +]{8,}$/.test(c))||"",alder:rest.find(c=>/^\d{2}$/.test(c))||"",hold:"",firma:""}); });
   }
-  return {list:out,blocked};
+  return {list:out,blocked,holdCol};
 }
 function addModal(){
   IMPORT=null;
-  openModal(`<h2>Tilføj elever</h2><p class="lead">Vælg holdet, og sæt elevlisten ind – fx kopieret fra Excel eller Studica med overskrifter. Kolonner som navn, by, telefon og alder genkendes. CPR-numre springes altid over, og en fødselsdato bliver kun til en alder.</p>
-    <div class="two"><div class="field"><span>Hold</span><select id="mHold">${state.holds.map(h=>`<option value="${h.id}" ${ui.hold===h.id?"selected":""}>${esc(h.name)}</option>`).join("")}<option value="__new" ${state.holds.length?"":"selected"}>+ Nyt hold…</option></select></div>
+  openModal(`<h2>Tilføj elever</h2><p class="lead">Træk en Excel-eksport fra Studica ind, eller sæt en elevliste ind. Navn, hold, telefon, by og lærested genkendes. Har filen en holdkolonne, oprettes holdene automatisk. CPR-nummer eller fødselsdato bliver kun til en alder – selve nummeret gemmes aldrig, og andre kolonner bliver ikke læst.</p>
+    <div class="two"><div class="field"><span>Hold</span><select id="mHold">${state.holds.map(h=>`<option value="${h.id}" ${ui.hold===h.id?"selected":""}>${esc(h.name)}</option>`).join("")}<option value="__new" ${state.holds.length?"":"selected"}>+ Nyt hold…</option><option value="__file" hidden>Fra filen (holdkolonnen)</option></select></div>
     <div class="field" id="mNewWrap"><span>Navn på nyt hold</span><input type="text" id="mNew" placeholder="Fx Hold 1 · Søren · 15/1"></div></div>
     <div class="drop" id="mDrop">Træk en Excel-fil herind eller <button class="btn small" data-act="pickFile">vælg fil…</button></div>
     <div class="field"><span>…eller sæt ind her (ét navn pr. linje eller en tabel fra Excel)</span><textarea id="mTa" placeholder="Elevnavn	By	Tlf	Alder"></textarea></div>
@@ -515,10 +535,18 @@ function currentImport(){
 }
 function summarize(){
   if(!modalEl) return; const imp=currentImport(); const el=modalEl.querySelector("#mSum");
-  const hid=modalEl.querySelector("#mHold").value;
-  const exist=state.students.filter(s=>s.holdId===hid).map(s=>normName(s.name));
-  const upd=imp.list.filter(x=>exist.includes(normName(x.name))).length;
-  el.innerHTML = imp.list.length ? `<b>${imp.list.length}</b> elever fundet${upd?` · ${upd} findes allerede på holdet og bliver opdateret`:""}${imp.list.some(x=>x.tlf||x.by||x.alder)?" · med by/tlf/alder":""}${imp.blocked.length?`<div class="note2">🔒 Springes over: ${esc(imp.blocked.join(", "))}</div>`:""}` : "Ingen elever fundet endnu.";
+  const sel=modalEl.querySelector("#mHold"); const fileOpt=sel.querySelector('option[value="__file"]');
+  fileOpt.hidden=!imp.holdCol; if(imp.holdCol&&sel.dataset.auto!=="1"){ sel.value="__file"; sel.dataset.auto="1"; modalEl.querySelector("#mNewWrap").hidden=true; }
+  if(!imp.holdCol&&sel.value==="__file"){ sel.value=state.holds.length?state.holds[0].id:"__new"; }
+  const hid=sel.value;
+  if(!imp.list.length){ el.innerHTML="Ingen elever fundet endnu."; return; }
+  let h=`<b>${imp.list.length}</b> elever fundet`;
+  if(hid==="__file"){ const c={}; imp.list.forEach(x=>{ const k=x.hold||"Uden hold"; c[k]=(c[k]||0)+1; }); h+=` på ${Object.keys(c).length} hold: `+Object.entries(c).map(([k,n])=>`${esc(k)} (${n})`).join(", "); }
+  else { const exist=state.students.filter(s=>s.holdId===hid).map(s=>normName(s.name)); const upd=imp.list.filter(x=>exist.includes(normName(x.name))).length; if(upd) h+=` · ${upd} findes allerede og bliver opdateret`; }
+  const has=[]; if(imp.list.some(x=>x.tlf)) has.push("tlf."); if(imp.list.some(x=>x.by)) has.push("by"); if(imp.list.some(x=>x.alder)) has.push("alder"); if(imp.list.some(x=>x.firma)) has.push(imp.list.filter(x=>x.firma).length+" med lærested (sættes til Aftale registreret)");
+  if(has.length) h+=`<div class="note2">Med: ${has.join(", ")}</div>`;
+  if(imp.blocked.length) h+=`<div class="note2">🔒 Gemmes ikke: ${esc(imp.blocked.join(", "))}</div>`;
+  el.innerHTML=h;
 }
 function loadXLSX(){ if(window.XLSX) return Promise.resolve(window.XLSX); return new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload=()=>window.XLSX?res(window.XLSX):rej(new Error("load")); sc.onerror=()=>rej(new Error("net")); document.head.appendChild(sc); }); }
 async function readFile(f){
@@ -535,18 +563,22 @@ function doAdd(){
   const imp=currentImport(); if(!imp.list.length){ toast("Der er ingen elever at tilføje"); return; }
   let hid=modalEl.querySelector("#mHold").value;
   snap();
-  if(hid==="__new"&&state.demo){ const st=state.settings; state=blank(); state.settings=st; }
+  if((hid==="__new"||hid==="__file")&&state.demo){ const st=state.settings; state=blank(); state.settings=st; }
   if(hid==="__new"){ const nm=modalEl.querySelector("#mNew").value.trim()||("Hold "+(state.holds.length+1)); const h={id:uid(),name:nm,color:HCOL[state.holds.length%HCOL.length]}; state.holds.push(h); hid=h.id; }
-  if(state.demo){ /* første rigtige elever: eksempeldata ryddes, holdnavnet bevares */ const keep=holdById(hid); const st=state.settings; state=blank(); state.settings=st; state.holds=[{id:keep.id,name:keep.name,color:HCOL[0]}]; }
-  let added=0,updated=0;
+  if(state.demo){ const keep=holdById(hid); const st=state.settings; state=blank(); state.settings=st; state.holds=[{id:keep.id,name:keep.name,color:HCOL[0]}]; }
+  const holdFor=name=>{ name=name||"Uden hold"; let h=state.holds.find(x=>normName(x.name)===normName(name)); if(!h){ h={id:uid(),name,color:HCOL[state.holds.length%HCOL.length]}; state.holds.push(h); } return h.id; };
+  let added=0,updated=0; const touched=new Set();
   imp.list.forEach(x=>{
-    let s=state.students.find(z=>z.holdId===hid&&normName(z.name)===normName(x.name));
-    if(!s){ s=newStudent(hid,x.name); state.students.push(s); added++; } else updated++;
+    const h = hid==="__file" ? holdFor(x.hold) : hid; touched.add(h);
+    let s=state.students.find(z=>z.holdId===h&&normName(z.name)===normName(x.name));
+    if(!s){ s=newStudent(h,x.name); state.students.push(s); added++; } else updated++;
     ["by","tlf","alder"].forEach(k=>{ if(x[k]) s[k]=x[k]; });
+    if(x.firma){ s.firma=x.firma; if(s.status<5) s.status=5; }
+    s.upd=Date.now();
   });
-  ui.hold=hid; closeModal(); commit(); toast(`${added} elever tilføjet${updated?`, ${updated} opdateret`:""}`,"Fortryd",undo);
+  ui.hold = touched.size===1 ? [...touched][0] : "all";
+  closeModal(); commit(); toast(`${added} elever tilføjet${updated?`, ${updated} opdateret`:""}${touched.size>1?` på ${touched.size} hold`:""}`,"Fortryd",undo);
 }
-
 /* ---------- elevkort ---------- */
 let drawerEl=null;
 function openDrawer(id,focus){ ui.drawer=id; closePop(); closeModal(); ensureScrim(); renderDrawer(); if(focus){ const f=drawerEl.querySelector("#d_"+focus); if(f) f.focus(); } }
